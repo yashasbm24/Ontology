@@ -1,0 +1,7 @@
+PREFIX sc: <http://example.com/supplychain#>
+PREFIX demo: <http://example.com/supplychain/demo/>
+
+# Direct components plus all nested sub-components.
+SELECT ?component WHERE {
+    demo:bicycle sc:requiresComponent/sc:hasSubComponent* ?component .
+}

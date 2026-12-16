@@ -1,0 +1,6 @@
+PREFIX sc: <http://example.com/supplychain#>
+SELECT ?product ?code ?name WHERE {
+  ?product a sc:Product ; sc:productCode ?code .
+  OPTIONAL { ?product sc:productName ?name . }
+}
+ORDER BY ?code

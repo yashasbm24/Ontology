@@ -1,0 +1,17 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix sc: <http://example.com/supplychain#> .
+
+sc:NoComponentCycleShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf sc:requiresComponent ;
+    sh:sparql [
+        sh:message "Circular component dependency detected." ;
+        sh:select """
+            PREFIX sc: <http://example.com/supplychain#>
+
+            SELECT $this
+            WHERE {
+                $this sc:requiresComponent+ $this .
+            }
+        """ ;
+    ] .

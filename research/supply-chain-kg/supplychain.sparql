@@ -1,0 +1,127 @@
+# The runner rereads this file on every run. Keep one read query or one update
+# request here. An update request can contain multiple operations separated by ;.
+#
+# To test an insert, replace the SELECT below with this request (keep PREFIX):
+# INSERT DATA {
+#     <http://example.com/supplychain/demo/helmet> a sc:Product ;
+#         sc:productCode "HELMET-001" ;
+#         sc:productName "Helmet" .
+# }
+
+#PREFIX sc: <http://example.com/supplychain#>
+#
+#SELECT ?product ?code ?name
+#WHERE {
+#    ?product a sc:Product ;
+#             sc:productCode ?code .
+#    OPTIONAL { ?product sc:productName ?name }
+#}
+#ORDER BY ?code
+
+#SELECT ?subject ?predicate ?object
+#WHERE {
+#    ?subject ?predicate ?object .
+#}
+#ORDER BY ?subject ?predicate ?object
+#
+#PREFIX demo: <http://example.com/supplychain/demo/>
+#PREFIX sc:   <http://example.com/supplychain#>
+#PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+#PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+#
+#SELECT ?record ?property ?value
+#WHERE {
+#   ?record ?property ?value .
+#    FILTER(isIRI(?record) && STRSTARTS(STR(?record), STR(demo:)))
+#    FILTER(STRSTARTS(STR(?property), STR(sc:)) ||
+#           (?property = rdf:type && ?value != owl:Thing))
+#}
+#ORDER BY ?record ?property ?value
+#
+#PREFIX sc:   <http://example.com/supplychain#>
+#PREFIX demo: <http://example.com/supplychain/demo/>
+#
+#INSERT DATA {
+#    demo:helmet a sc:Product ;
+#        sc:productCode "HELMET-001" ;
+#        sc:productName "Helmet" .
+#}
+
+PREFIX sc:   <http://example.com/supplychain#>
+PREFIX demo: <http://example.com/supplychain/demo/>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+#SELECT ?code ?name
+#WHERE {
+#    ?product a sc:Product ;
+#        sc:productCode ?code ;
+#        sc:productName ?name .
+#}
+#ORDER BY ?code
+
+#ASK {
+#    demo:warehouse a sc:Location .
+#}
+
+#CONSTRUCT {
+#    ?receipt sc:receiptLocation ?location .
+#    ?batch sc:batchProduct ?product .
+#}
+#WHERE {
+#    ?receipt sc:receiptLocation ?location ;
+#        sc:receiptBatch ?batch .
+#    ?batch sc:batchProduct ?product .
+#}
+
+#DESCRIBE demo:helmet
+
+#INSERT DATA {
+#    demo:gloves a sc:Product ;
+#        sc:productCode "GLOVE-001" ;
+#        sc:productName "Gloves" .
+#}
+
+#DELETE { demo:gloves sc:productName ?oldName . }
+#INSERT { demo:gloves sc:productName "Cycling Gloves" . }
+#WHERE  { demo:gloves sc:productName ?oldName . }
+
+#DELETE WHERE {
+#    demo:gloves ?property ?value .
+#}
+
+#INSERT DATA {
+#    demo:helmetCopy a sc:Product ;
+#        sc:productCode " helmet-001 " .
+#}
+
+#INSERT DATA {
+#    demo:uncoded a sc:Product ;
+#        sc:productName "Uncoded Product" .
+#}
+
+#INSERT DATA {
+#    demo:helmet sc:manufacturedBy demo:warehouse .
+#}
+
+#DELETE { demo:receipt sc:receivedAt ?oldTime . }
+#INSERT { demo:receipt sc:receivedAt "2026-11-16T08:00:00Z"^^xsd:dateTime . }
+#WHERE  { demo:receipt sc:receivedAt ?oldTime . }
+
+#PREFIX sc: <http://example.com/supplychain#>
+#PREFIX demo: <http://example.com/supplychain/demo/>
+
+#INSERT DATA {
+#    demo:gloves a sc:Product ;
+#        sc:productCode "GLOVE-001" ;
+#        sc:productName "Gloves" .
+#}
+
+PREFIX sc: <http://example.com/supplychain#>
+
+SELECT ?code ?name
+WHERE {
+    ?product a sc:Product ;
+        sc:productCode ?code .
+    OPTIONAL { ?product sc:productName ?name . }
+}
+ORDER BY ?code

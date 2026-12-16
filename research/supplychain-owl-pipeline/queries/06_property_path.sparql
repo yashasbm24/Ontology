@@ -1,0 +1,6 @@
+PREFIX sc: <http://example.com/supplychain#>
+
+SELECT ?factory ?component
+WHERE {
+    ?factory sc:operatesLocation/sc:stocksProduct/sc:requiresComponent ?component .
+}

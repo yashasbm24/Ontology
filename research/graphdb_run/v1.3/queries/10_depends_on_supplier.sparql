@@ -1,0 +1,7 @@
+PREFIX sc: <http://example.com/supplychain#>
+PREFIX demo: <http://example.com/supplychain/demo/>
+
+# Inferred via owl:propertyChainAxiom (requiresComponent o componentSuppliedBy).
+SELECT ?product ?supplier WHERE {
+    ?product sc:dependsOnSupplier ?supplier .
+}

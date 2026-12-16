@@ -1,0 +1,23 @@
+
+TEST 1: Valid Product
+SUCCESS: 204
+
+TEST 2: Invalid Product
+REJECTED / HTTP ERROR: 500
+_:0943dc52a2fce1da472d9bc518e5ded3f438 <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:0943dc52a2fce1da472d9bc518e5ded3f438 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> .
+_:0943dc52a2fce1da472d9bc518e5ded3f438 <http://rdf4j.org/schema/rdf4j#truncated> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:0943dc52a2fce1da472d9bc518e5ded3f438 <http://www.w3.org/ns/shacl#result> _:1943dc52a2fce1da472d9bc518e5ded3f4380 .
+_:1943dc52a2fce1da472d9bc518e5ded3f4380 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:1943dc52a2fce1da472d9bc518e5ded3f4380 <http://www.w3.org/ns/shacl#focusNode> <http://example.com/supplychain/demo/pythonInvalidBike> .
+_:1943dc52a2fce1da472d9bc518e5ded3f4380 <http://rdf4j.org/shacl-extensions#shapesGraph> <http://rdf4j.org/schema/rdf4j#SHACLShapeGraph> .
+_:1943dc52a2fce1da472d9bc518e5ded3f4380 <http://www.w3.org/ns/shacl#resultPath> <http://example.com/supplychain#productCode> .
+_:1943dc52a2fce1da472d9bc518e5ded3f4380 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:1943dc52a2fce1da472d9bc518e5ded3f4380 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:1943dc52a2fce1da472d9bc518e5ded3f4380 <http://www.w3.org/ns/shacl#resultMessage> "Each product needs exactly one non-blank productCode." .
+_:642a9d61-844f-4e22-9bc6-12739c3a72d7-14 <http://www.w3.org/ns/shacl#message> "Each product needs exactly one non-blank productCode." .
+_:642a9d61-844f-4e22-9bc6-12739c3a72d7-14 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#PropertyShape> .
+_:1943dc52a2fce1da472d9bc518e5ded3f4380 <http://www.w3.org/ns/shacl#sourceShape> _:642a9d61-844f-4e22-9bc6-12739c3a72d7-14 .
+_:642a9d61-844f-4e22-9bc6-12739c3a72d7-14 <http://www.w3.org/ns/shacl#path> <http://example.com/supplychain#productCode> .
+_:642a9d61-844f-4e22-9bc6-12739c3a72d7-14 <http://www.w3.org/ns/shacl#minCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+

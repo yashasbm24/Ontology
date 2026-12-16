@@ -1,0 +1,81 @@
+﻿delete existing supplychain-kg -> 200
+create supplychain-kg -> HTTP 201, isShacl=true
+load ontology (SupplyChain_v1.3.owl) -> HTTP 204, size 144
+load shapes (supplychain_basic_v1.3.shacl) -> HTTP 204, size 144
+load data (supplychain_data_v1.3.ttl) -> HTTP 204, size 175
+
+######## READ QUERIES
+Repository: supplychain-kg
+
+== 01_read_products
+  2 row(s)
+    product=demo:bicycle, code=BIKE-001, name=Bicycle
+    product=demo:helmet, code=HELMET-001, name=Helmet
+
+== 05_multihop
+  1 row(s)
+    factory=demo:factory, warehouse=demo:warehouse, product=demo:bicycle, component=demo:frame
+
+== 06_property_path
+  1 row(s)
+    factory=demo:factory, component=demo:frame
+
+== 07_variable_multihop
+  1 row(s)
+    component=demo:frame
+
+== 10_depends_on_supplier
+  1 row(s)
+    product=demo:bicycle, supplier=demo:steelCo
+
+== 11_stocks_at_location
+  1 row(s)
+    org=demo:factory, product=demo:bicycle
+
+== 12_subcomponents
+  2 row(s)
+    component=demo:frame
+    component=demo:metalTube
+
+######## UPDATE TESTS
+Repository: supplychain-kg
+
+== 03_invalid_insert (expect REJECT)
+  HTTP 500
+  REJECTED by SHACL validation (2 result(s)):
+   - demo:uncoded [sc:productCode]: Each product needs exactly one non-blank productCode.  <MinCountConstraintComponent>
+  data present after: False -> PASS
+
+== 04_duplicate_code (expect REJECT)
+  HTTP 500
+  REJECTED by SHACL validation (8 result(s)):
+   - demo:helmet value='HELMET-001': Two different product resources cannot share the same productCode.  <SPARQLConstraintComponent>
+   - demo:helmetCopy value=' helmet-001 ': Two different product resources cannot share the same productCode.  <SPARQLConstraintComponent>
+  data present after: False -> PASS
+
+== 02_valid_insert (expect ACCEPT)
+  ACCEPTED (HTTP 204)
+  data present after: True -> PASS
+
+== 08_insert_cycle (expect REJECT)
+  HTTP 500
+  REJECTED by SHACL validation (4 result(s)):
+   - demo:frame [sc:productCode]: Each product needs exactly one non-blank productCode.  <MinCountConstraintComponent>
+   - demo:metalTube [sc:productCode]: Each product needs exactly one non-blank productCode.  <MinCountConstraintComponent>
+  data present after: False -> PASS
+
+== 09_insert_cycle_v13 (expect REJECT)
+  HTTP 500
+  REJECTED by SHACL validation (2 result(s)):
+   - demo:frame value='demo:metalTube': Circular component dependency detected.  <SPARQLConstraintComponent>
+   - demo:metalTube value='demo:frame': Circular component dependency detected.  <SPARQLConstraintComponent>
+  data present after: False -> PASS
+
+SUMMARY
+  PASS  03_invalid_insert: HTTP 500 shacl ['Each product needs exactly one non-blank productCode.']
+  PASS  04_duplicate_code: HTTP 500 shacl ['Two different product resources cannot share the same productCode.']
+  PASS  02_valid_insert: HTTP 204 accepted []
+  PASS  08_insert_cycle: HTTP 500 shacl ['Each product needs exactly one non-blank productCode.']
+  PASS  09_insert_cycle_v13: HTTP 500 shacl ['Circular component dependency detected.']
+
+final size: 178

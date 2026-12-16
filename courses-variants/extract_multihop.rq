@@ -1,0 +1,13 @@
+PREFIX ex: <http://example.com/edu#>
+
+SELECT ?startName ?midName ?endName
+WHERE {
+    ?start a ex:Course ;
+           ex:prerequisite ?mid .
+    ?mid ex:prerequisite ?end .
+    FILTER(?start != ?end)
+    BIND(REPLACE(STR(?start), "^.*#", "") AS ?startName)
+    BIND(REPLACE(STR(?mid), "^.*#", "") AS ?midName)
+    BIND(REPLACE(STR(?end), "^.*#", "") AS ?endName)
+}
+ORDER BY ?startName

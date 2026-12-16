@@ -1,0 +1,79 @@
+﻿
+### existing repos -> HTTP 200
+supplychain, supplychain-validation
+using: supplychain-kg
+
+### create repo -> HTTP 201
+
+### repo config as stored -> HTTP 200
+{"id":"supplychain-kg","title":"SupplyChain KG (OWL2-RL + SHACL)","type":"graphdb","sesameType":"graphdb:SailRepository","location":"","params":{"queryTimeout":{"name":"queryTimeout","label":"Query timeout (seconds)","value":"0"},"cacheSelectNodes":{"name":"cacheSelectNodes","label":"Cache select nodes","value":"true"},"rdfsSubClassReasoning":{"name":"rdfsSubClassReasoning","label":"RDFS subClass reasoning","value":"true"},"validationEnabled":{"name":"validationEnabled","label":"Enable the SHACL validation","value":"true"},"ftsStringLiteralsIndex":{"name":"ftsStringLiteralsIndex","label":"FTS index for xsd:string literals","value":"default"},"shapesGraph":{"name":"shapesGraph","label":"Named graphs for SHACL shapes","value":"http://rdf4j.org/schema/rdf4j#SHACLShapeGraph"},"parallelValidation":{"name":"parallelValidation","label":"Run parallel validation","value":"true"},"checkForInconsistencies":{"name":"checkForInconsistencies","label":"Enable consistency checks","value":"true"},"performanceLogging":{"name":"performanceLogging","label":"Log the execution time per shape","value":"false"},"disableSameAs":{"name":"disableSameAs","label":"Disable owl:sameAs","value":"true"},"storageEncryption":{"name":"storageEncryption","label":"Encrypt storage","value":"false"},"ftsIrisIndex":{"name":"ftsIrisIndex","label":"FTS index for full-text indexing of IRIs","value":"none"},"entityIndexSize":{"name":"entityIndexSize","label":"Entity index size","value":"10000000"},"dashDataShapes":{"nam
+
+### 3a load SupplyChain.owl -> HTTP 204
+size: 114
+
+### 3b load SHACL shapes (before data) -> HTTP 204
+size: 364
+
+### 3c load supplychain_data.ttl (validated) -> HTTP 204
+size: 389
+
+### 4 query 01_read_products -> HTTP 200
+rows: [{'product': 'http://example.com/supplychain/demo/bicycle', 'code': 'BIKE-001', 'name': 'Bicycle'}, {'product': 'http://example.com/supplychain/demo/helmet', 'code': 'HELMET-001', 'name': 'Helmet'}]
+count: 2
+
+### 4 query 05_multihop -> HTTP 200
+rows: [{'factory': 'http://example.com/supplychain/demo/factory', 'warehouse': 'http://example.com/supplychain/demo/warehouse', 'product': 'http://example.com/supplychain/demo/bicycle', 'component': 'http://example.com/supplychain/demo/frame'}]
+count: 1
+
+### 4 query 06_property_path -> HTTP 200
+rows: [{'factory': 'http://example.com/supplychain/demo/factory', 'component': 'http://example.com/supplychain/demo/frame'}]
+count: 1
+
+### 4 query 07_variable_multihop -> HTTP 200
+rows: [{'component': 'http://example.com/supplychain/demo/frame'}]
+count: 1
+
+### 4 inference dependsOnSupplier -> HTTP 200
+rows: []
+count: 0
+
+### 4 inference stocksAtLocation -> HTTP 200
+rows: [{'o': 'http://example.com/supplychain/demo/factory', 'p': 'http://example.com/supplychain/demo/bicycle'}]
+count: 1
+
+### 4 inference manufacturesProduct -> HTTP 200
+rows: [{'m': 'http://example.com/supplychain/demo/factory', 'p': 'http://example.com/supplychain/demo/bicycle'}]
+count: 1
+
+### 4 inference types of demo:factory -> HTTP 200
+rows: [{'t': 'http://www.w3.org/2002/07/owl#Thing'}, {'t': 'http://example.com/supplychain#Organization'}, {'t': 'http://example.com/supplychain#Manufacturer'}]
+count: 3
+
+### 6 update 03_invalid_insert -> HTTP 204
+subject_exists: True
+size_before: 389
+size_after: 391
+
+### 6 update 04_duplicate_code -> HTTP 204
+subject_exists: True
+size_before: 391
+size_after: 394
+
+### 6 update 02_valid_insert -> HTTP 204
+subject_exists: True
+size_before: 394
+size_after: 397
+
+### 6 update 08_insert_cycle -> HTTP 204
+subject_exists: True
+size_before: 397
+size_after: 400
+
+### 6 load supplychain_cycle_only.shacl -> HTTP 204
+size: 405
+
+### 6 retry 08_insert_cycle (after cycle shape) -> HTTP 204
+subject_exists: True
+
+### 6 new cycle wheel<->spoke (after cycle shape) -> HTTP 204
+subject_exists: True

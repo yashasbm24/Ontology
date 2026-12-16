@@ -1,0 +1,9 @@
+Connecting to GraphDB...
+Repository: supplychain-kg
+Connection successful!
+Results found: 1
+
+Factory: http://example.com/supplychain/demo/factory
+Warehouse: http://example.com/supplychain/demo/warehouse
+Product: http://example.com/supplychain/demo/bicycle
+Component: http://example.com/supplychain/demo/frame
