@@ -1,0 +1,200 @@
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#"
+     xml:base="http://www.semanticweb.org/yasha/ontologies/2026/9/untitled-ontology-6"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     ontologyIRI="http://www.semanticweb.org/yasha/ontologies/2026/9/untitled-ontology-6">
+    <Prefix name="" IRI="http://www.semanticweb.org/yasha/ontologies/2026/9/untitled-ontology-6/"/>
+    <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+    <Prefix name="rdf" IRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/>
+    <Prefix name="xml" IRI="http://www.w3.org/XML/1998/namespace"/>
+    <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+    <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
+    <Declaration>
+        <Class IRI="#BloodType"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Doctor"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Patient"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#PatientID"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Type_A"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Type_AB"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Type_B"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Type_O"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasBloodType"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasPatientID"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#isTreating"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#A_Positive"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Dr_Adams"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ID_001"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#John_Doe"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Mary_Smith"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#O_Negative"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Type_A_Negative"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Type_A_Positive"/>
+    </Declaration>
+    <SubClassOf>
+        <Class IRI="#Type_A"/>
+        <Class IRI="#BloodType"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Type_AB"/>
+        <Class IRI="#BloodType"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Type_B"/>
+        <Class IRI="#BloodType"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Type_O"/>
+        <Class IRI="#BloodType"/>
+    </SubClassOf>
+    <DisjointClasses>
+        <Class IRI="#BloodType"/>
+        <Class IRI="#Doctor"/>
+        <Class IRI="#Patient"/>
+        <Class IRI="#PatientID"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#BloodType"/>
+        <Class IRI="#Patient"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#Patient"/>
+        <Class IRI="#PatientID"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#Type_A"/>
+        <Class IRI="#Type_AB"/>
+        <Class IRI="#Type_B"/>
+        <Class IRI="#Type_O"/>
+    </DisjointClasses>
+    <ClassAssertion>
+        <Class IRI="#BloodType"/>
+        <NamedIndividual IRI="#A_Positive"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Doctor"/>
+        <NamedIndividual IRI="#Dr_Adams"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#PatientID"/>
+        <NamedIndividual IRI="#ID_001"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Patient"/>
+        <NamedIndividual IRI="#John_Doe"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Patient"/>
+        <NamedIndividual IRI="#Mary_Smith"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#BloodType"/>
+        <NamedIndividual IRI="#O_Negative"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Type_A"/>
+        <NamedIndividual IRI="#Type_A_Negative"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Type_A"/>
+        <NamedIndividual IRI="#Type_A_Positive"/>
+    </ClassAssertion>
+    <DifferentIndividuals>
+        <NamedIndividual IRI="#A_Positive"/>
+        <NamedIndividual IRI="#O_Negative"/>
+    </DifferentIndividuals>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasBloodType"/>
+        <NamedIndividual IRI="#John_Doe"/>
+        <NamedIndividual IRI="#A_Positive"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasPatientID"/>
+        <NamedIndividual IRI="#John_Doe"/>
+        <NamedIndividual IRI="#ID_001"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasBloodType"/>
+        <NamedIndividual IRI="#Type_A_Negative"/>
+        <NamedIndividual IRI="#John_Doe"/>
+    </ObjectPropertyAssertion>
+    <FunctionalObjectProperty>
+        <ObjectProperty IRI="#hasBloodType"/>
+    </FunctionalObjectProperty>
+    <InverseFunctionalObjectProperty>
+        <ObjectProperty IRI="#hasPatientID"/>
+    </InverseFunctionalObjectProperty>
+    <InverseFunctionalObjectProperty>
+        <ObjectProperty IRI="#isTreating"/>
+    </InverseFunctionalObjectProperty>
+    <AsymmetricObjectProperty>
+        <ObjectProperty IRI="#isTreating"/>
+    </AsymmetricObjectProperty>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#hasBloodType"/>
+        <Class IRI="#Patient"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#hasPatientID"/>
+        <Class IRI="#Patient"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#isTreating"/>
+        <Class IRI="#Doctor"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#hasBloodType"/>
+        <Class IRI="#BloodType"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#hasPatientID"/>
+        <Class IRI="#PatientID"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#isTreating"/>
+        <Class IRI="#Patient"/>
+    </ObjectPropertyRange>
+</Ontology>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+

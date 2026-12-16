@@ -1,0 +1,71 @@
+_:3843dc52a2fce1da472d9bc518e5ded3f438012 <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:3843dc52a2fce1da472d9bc518e5ded3f438012 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> .
+_:3843dc52a2fce1da472d9bc518e5ded3f438012 <http://rdf4j.org/schema/rdf4j#truncated> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:3843dc52a2fce1da472d9bc518e5ded3f438012 <http://www.w3.org/ns/shacl#result> _:4843dc52a2fce1da472d9bc518e5ded3f4380123 .
+_:4843dc52a2fce1da472d9bc518e5ded3f4380123 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:4843dc52a2fce1da472d9bc518e5ded3f4380123 <http://www.w3.org/ns/shacl#focusNode> <http://example.com/supplychain/demo/frame> .
+_:4843dc52a2fce1da472d9bc518e5ded3f4380123 <http://rdf4j.org/shacl-extensions#shapesGraph> <http://rdf4j.org/schema/rdf4j#SHACLShapeGraph> .
+_:4843dc52a2fce1da472d9bc518e5ded3f4380123 <http://www.w3.org/ns/shacl#resultPath> <http://example.com/supplychain#productCode> .
+_:4843dc52a2fce1da472d9bc518e5ded3f4380123 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:4843dc52a2fce1da472d9bc518e5ded3f4380123 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:4843dc52a2fce1da472d9bc518e5ded3f4380123 <http://www.w3.org/ns/shacl#resultMessage> "Each product needs exactly one non-blank productCode." .
+_:642a9d61-844f-4e22-9bc6-12739c3a72d7-14 <http://www.w3.org/ns/shacl#message> "Each product needs exactly one non-blank productCode." .
+_:642a9d61-844f-4e22-9bc6-12739c3a72d7-14 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#PropertyShape> .
+_:4843dc52a2fce1da472d9bc518e5ded3f4380123 <http://www.w3.org/ns/shacl#sourceShape> _:642a9d61-844f-4e22-9bc6-12739c3a72d7-14 .
+_:642a9d61-844f-4e22-9bc6-12739c3a72d7-14 <http://www.w3.org/ns/shacl#path> <http://example.com/supplychain#productCode> .
+_:642a9d61-844f-4e22-9bc6-12739c3a72d7-14 <http://www.w3.org/ns/shacl#minCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:3843dc52a2fce1da472d9bc518e5ded3f438012 <http://www.w3.org/ns/shacl#result> _:5843dc52a2fce1da472d9bc518e5ded3f43801234 .
+_:5843dc52a2fce1da472d9bc518e5ded3f43801234 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:5843dc52a2fce1da472d9bc518e5ded3f43801234 <http://www.w3.org/ns/shacl#focusNode> <http://example.com/supplychain/demo/metalTube> .
+_:5843dc52a2fce1da472d9bc518e5ded3f43801234 <http://rdf4j.org/shacl-extensions#shapesGraph> <http://rdf4j.org/schema/rdf4j#SHACLShapeGraph> .
+_:5843dc52a2fce1da472d9bc518e5ded3f43801234 <http://www.w3.org/ns/shacl#resultPath> <http://example.com/supplychain#productCode> .
+_:5843dc52a2fce1da472d9bc518e5ded3f43801234 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:5843dc52a2fce1da472d9bc518e5ded3f43801234 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:5843dc52a2fce1da472d9bc518e5ded3f43801234 <http://www.w3.org/ns/shacl#resultMessage> "Each product needs exactly one non-blank productCode." .
+_:5843dc52a2fce1da472d9bc518e5ded3f43801234 <http://www.w3.org/ns/shacl#sourceShape> _:642a9d61-844f-4e22-9bc6-12739c3a72d7-14 .
+_:3843dc52a2fce1da472d9bc518e5ded3f438012 <http://www.w3.org/ns/shacl#result> _:6843dc52a2fce1da472d9bc518e5ded3f438012345 .
+_:6843dc52a2fce1da472d9bc518e5ded3f438012345 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:6843dc52a2fce1da472d9bc518e5ded3f438012345 <http://www.w3.org/ns/shacl#focusNode> <http://example.com/supplychain/demo/frame> .
+_:6843dc52a2fce1da472d9bc518e5ded3f438012345 <http://rdf4j.org/shacl-extensions#shapesGraph> <http://rdf4j.org/schema/rdf4j#SHACLShapeGraph> .
+_:6843dc52a2fce1da472d9bc518e5ded3f438012345 <http://www.w3.org/ns/shacl#resultPath> <http://example.com/supplychain#productCode> .
+_:6843dc52a2fce1da472d9bc518e5ded3f438012345 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:6843dc52a2fce1da472d9bc518e5ded3f438012345 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:6843dc52a2fce1da472d9bc518e5ded3f438012345 <http://www.w3.org/ns/shacl#resultMessage> "Each product needs exactly one non-blank productCode." .
+_:6843dc52a2fce1da472d9bc518e5ded3f438012345 <http://www.w3.org/ns/shacl#sourceShape> _:642a9d61-844f-4e22-9bc6-12739c3a72d7-14 .
+_:3843dc52a2fce1da472d9bc518e5ded3f438012 <http://www.w3.org/ns/shacl#result> _:7843dc52a2fce1da472d9bc518e5ded3f4380123456 .
+_:7843dc52a2fce1da472d9bc518e5ded3f4380123456 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:7843dc52a2fce1da472d9bc518e5ded3f4380123456 <http://www.w3.org/ns/shacl#focusNode> <http://example.com/supplychain/demo/metalTube> .
+_:7843dc52a2fce1da472d9bc518e5ded3f4380123456 <http://rdf4j.org/shacl-extensions#shapesGraph> <http://rdf4j.org/schema/rdf4j#SHACLShapeGraph> .
+_:7843dc52a2fce1da472d9bc518e5ded3f4380123456 <http://www.w3.org/ns/shacl#resultPath> <http://example.com/supplychain#productCode> .
+_:7843dc52a2fce1da472d9bc518e5ded3f4380123456 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:7843dc52a2fce1da472d9bc518e5ded3f4380123456 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:7843dc52a2fce1da472d9bc518e5ded3f4380123456 <http://www.w3.org/ns/shacl#resultMessage> "Each product needs exactly one non-blank productCode." .
+_:7843dc52a2fce1da472d9bc518e5ded3f4380123456 <http://www.w3.org/ns/shacl#sourceShape> _:642a9d61-844f-4e22-9bc6-12739c3a72d7-14 .
+_:3843dc52a2fce1da472d9bc518e5ded3f438012 <http://www.w3.org/ns/shacl#result> _:8843dc52a2fce1da472d9bc518e5ded3f43801234567 .
+_:8843dc52a2fce1da472d9bc518e5ded3f43801234567 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:8843dc52a2fce1da472d9bc518e5ded3f43801234567 <http://www.w3.org/ns/shacl#focusNode> <http://example.com/supplychain/demo/frame> .
+_:8843dc52a2fce1da472d9bc518e5ded3f43801234567 <http://rdf4j.org/shacl-extensions#shapesGraph> <http://rdf4j.org/schema/rdf4j#SHACLShapeGraph> .
+_:8843dc52a2fce1da472d9bc518e5ded3f43801234567 <http://www.w3.org/ns/shacl#value> <http://example.com/supplychain/demo/frame> .
+_:8843dc52a2fce1da472d9bc518e5ded3f43801234567 <http://www.w3.org/ns/shacl#sourceConstraint> _:98c811b5-6802-4049-8a3d-5ff90e3eadfb-1 .
+_:8843dc52a2fce1da472d9bc518e5ded3f43801234567 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#SPARQLConstraintComponent> .
+_:8843dc52a2fce1da472d9bc518e5ded3f43801234567 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:8843dc52a2fce1da472d9bc518e5ded3f43801234567 <http://www.w3.org/ns/shacl#resultMessage> "Circular component dependency detected." .
+<http://example.com/supplychain#NoComponentCycleShape> <http://www.w3.org/ns/shacl#targetSubjectsOf> <http://example.com/supplychain#requiresComponent> .
+<http://example.com/supplychain#NoComponentCycleShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> .
+_:8843dc52a2fce1da472d9bc518e5ded3f43801234567 <http://www.w3.org/ns/shacl#sourceShape> <http://example.com/supplychain#NoComponentCycleShape> .
+<http://example.com/supplychain#NoComponentCycleShape> <http://www.w3.org/ns/shacl#sparql> _:98c811b5-6802-4049-8a3d-5ff90e3eadfb-1 .
+_:98c811b5-6802-4049-8a3d-5ff90e3eadfb-1 <http://www.w3.org/ns/shacl#select> "\r\n            PREFIX sc: <http://example.com/supplychain#>\r\n\r\n            SELECT $this\r\n            WHERE {\r\n                $this sc:requiresComponent+ $this .\r\n            }\r\n        " .
+_:98c811b5-6802-4049-8a3d-5ff90e3eadfb-1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#SPARQLConstraint> .
+_:98c811b5-6802-4049-8a3d-5ff90e3eadfb-1 <http://www.w3.org/ns/shacl#message> "Circular component dependency detected." .
+_:3843dc52a2fce1da472d9bc518e5ded3f438012 <http://www.w3.org/ns/shacl#result> _:9843dc52a2fce1da472d9bc518e5ded3f438012345678 .
+_:9843dc52a2fce1da472d9bc518e5ded3f438012345678 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:9843dc52a2fce1da472d9bc518e5ded3f438012345678 <http://www.w3.org/ns/shacl#focusNode> <http://example.com/supplychain/demo/metalTube> .
+_:9843dc52a2fce1da472d9bc518e5ded3f438012345678 <http://rdf4j.org/shacl-extensions#shapesGraph> <http://rdf4j.org/schema/rdf4j#SHACLShapeGraph> .
+_:9843dc52a2fce1da472d9bc518e5ded3f438012345678 <http://www.w3.org/ns/shacl#value> <http://example.com/supplychain/demo/metalTube> .
+_:9843dc52a2fce1da472d9bc518e5ded3f438012345678 <http://www.w3.org/ns/shacl#sourceConstraint> _:98c811b5-6802-4049-8a3d-5ff90e3eadfb-1 .
+_:9843dc52a2fce1da472d9bc518e5ded3f438012345678 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#SPARQLConstraintComponent> .
+_:9843dc52a2fce1da472d9bc518e5ded3f438012345678 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:9843dc52a2fce1da472d9bc518e5ded3f438012345678 <http://www.w3.org/ns/shacl#resultMessage> "Circular component dependency detected." .
+_:9843dc52a2fce1da472d9bc518e5ded3f438012345678 <http://www.w3.org/ns/shacl#sourceShape> <http://example.com/supplychain#NoComponentCycleShape> .
+
+HTTP 500

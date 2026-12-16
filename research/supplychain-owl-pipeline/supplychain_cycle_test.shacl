@@ -1,0 +1,339 @@
+# Supply chain validation, version 1.2
+# Format: Turtle. Vocabulary matches SupplyChain.rdf.
+# Validate instance data together with the class hierarchy from SupplyChain.rdf.
+# In pySHACL use inference="none" for checking explicit input types. SHACL
+# recognizes subclasses through rdfs:subClassOf triples in the data graph.
+# Domain/range inference before validation can hide missing or incorrect types.
+#
+# Baseline choices:
+# - All eight name/code properties accept non-empty xsd:string values.
+# - Codes have at most one value per entity, matching the OWL functional axioms.
+# - Every product needs one productCode. Other fields follow their shapes.
+# - Relationship values must be resources of the declared target class.
+# - Property usage also targets subjects, so an absent/wrong source type is caught.
+# - Additional properties are allowed for future extensions.
+# - productCode is unique across product resources (case-insensitive, ignoring outer whitespace).
+#
+# For query-result validation, include the relevant entity type triples, linked
+# resource types, and subclass declarations along with the returned properties.
+# An empty instance graph can conform without testing any actual records.
+# References:
+# https://www.w3.org/TR/shacl/
+# https://docs.aws.amazon.com/prescriptive-guidance/latest/semantic-layer-agentic-ai-ontology-reasoning-virtual-knowledge-graph/knowledge-layer.html
+
+@prefix sc: <http://example.com/supplychain#> .
+@prefix shape: <http://example.com/supplychain/shapes#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Checks for Organization and its subclasses.
+shape:OrganizationShape a sh:NodeShape ;
+    sh:targetClass sc:Organization ;
+    sh:targetSubjectsOf sc:companyName, sc:downstreamOf, sc:operatesLocation, sc:organizationCode, sc:sellsProduct, sc:stocksAtLocation, sc:suppliedBy, sc:suppliesTo, sc:upstreamOf ;
+    sh:class sc:Organization ;
+    sh:property [
+        sh:path sc:companyName ;
+        sh:datatype xsd:string ;
+        sh:minLength 1 ;
+        sh:message "companyName must be non-empty text."
+    ] ;
+    sh:property [
+        sh:path sc:downstreamOf ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:class sc:Organization ;
+        sh:message "downstreamOf must link to a Organization resource or one of its subclasses."
+    ] ;
+    sh:property [
+        sh:path sc:operatesLocation ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:class sc:Location ;
+        sh:message "operatesLocation must link to a Location resource or one of its subclasses."
+    ] ;
+    sh:property [
+        sh:path sc:organizationCode ;
+        sh:datatype xsd:string ;
+        sh:minLength 1 ;
+        sh:maxCount 1 ;
+        sh:message "organizationCode must be non-empty text with at most one value."
+    ] ;
+    sh:property [
+        sh:path sc:sellsProduct ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:class sc:Product ;
+        sh:message "sellsProduct must link to a Product resource or one of its subclasses."
+    ] ;
+    sh:property [
+        sh:path sc:stocksAtLocation ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:class sc:Product ;
+        sh:message "stocksAtLocation must link to a Product resource or one of its subclasses."
+    ] ;
+    sh:property [
+        sh:path sc:suppliedBy ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:class sc:Organization ;
+        sh:message "suppliedBy must link to a Organization resource or one of its subclasses."
+    ] ;
+    sh:property [
+        sh:path sc:suppliesTo ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:class sc:Organization ;
+        sh:message "suppliesTo must link to a Organization resource or one of its subclasses."
+    ] ;
+    sh:property [
+        sh:path sc:upstreamOf ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:class sc:Organization ;
+        sh:message "upstreamOf must link to a Organization resource or one of its subclasses."
+    ] .
+
+# Checks for Manufacturer and its subclasses.
+shape:ManufacturerShape a sh:NodeShape ;
+    sh:targetClass sc:Manufacturer ;
+    sh:targetSubjectsOf sc:manufacturesProduct ;
+    sh:class sc:Manufacturer ;
+    sh:property [
+        sh:path sc:manufacturesProduct ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:class sc:Product ;
+        sh:message "manufacturesProduct must link to a Product resource or one of its subclasses."
+    ] .
+
+# Checks for Supplier and its subclasses.
+shape:SupplierShape a sh:NodeShape ;
+    sh:targetClass sc:Supplier ;
+    sh:targetSubjectsOf sc:suppliesComponent ;
+    sh:class sc:Supplier ;
+    sh:property [
+        sh:path sc:suppliesComponent ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:class sc:Component ;
+        sh:message "suppliesComponent must link to a Component resource or one of its subclasses."
+    ] .
+
+# Checks for Product and its subclasses.
+shape:ProductShape a sh:NodeShape ;
+    sh:targetClass sc:Product ;
+    sh:targetSubjectsOf sc:dependsOnSupplier, sc:manufacturedBy, sc:productCode, sc:productName, sc:requiresComponent ;
+    sh:class sc:Product ;
+    sh:property [
+        sh:path sc:dependsOnSupplier ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:class sc:Supplier ;
+        sh:message "dependsOnSupplier must link to a Supplier resource or one of its subclasses."
+    ] ;
+    sh:property [
+        sh:path sc:manufacturedBy ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:class sc:Manufacturer ;
+        sh:message "manufacturedBy must link to a Manufacturer resource or one of its subclasses."
+    ] ;
+    sh:property [
+        sh:path sc:productCode ;
+        sh:datatype xsd:string ;
+        sh:minLength 1 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "\\S" ;
+        sh:message "Each product needs exactly one non-blank productCode."
+    ] ;
+    sh:property [
+        sh:path sc:productName ;
+        sh:datatype xsd:string ;
+        sh:minLength 1 ;
+        sh:message "productName must be non-empty text."
+    ] ;
+    sh:property [
+        sh:path sc:requiresComponent ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:class sc:Component ;
+        sh:message "requiresComponent must link to a Component resource or one of its subclasses."
+    ] ;
+    sh:sparql [
+        sh:message "Two different product resources cannot share the same productCode." ;
+        sh:select """
+            PREFIX sc: <http://example.com/supplychain#>
+            SELECT DISTINCT $this ?value WHERE {
+                $this sc:productCode ?value .
+                ?other sc:productCode ?otherCode .
+                FILTER (!sameTerm($this, ?other))
+                BIND (LCASE(REPLACE(STR(?value), "^\\\\s+|\\\\s+$", "")) AS ?key)
+                BIND (LCASE(REPLACE(STR(?otherCode), "^\\\\s+|\\\\s+$", "")) AS ?otherKey)
+                FILTER (?key = ?otherKey)
+            }
+        """
+    ] .
+
+# Checks for Component and its subclasses.
+shape:ComponentShape a sh:NodeShape ;
+    sh:targetClass sc:Component ;
+    sh:targetSubjectsOf sc:componentCode, sc:componentName, sc:componentSuppliedBy ;
+    sh:class sc:Component ;
+    sh:property [
+        sh:path sc:componentCode ;
+        sh:datatype xsd:string ;
+        sh:minLength 1 ;
+        sh:maxCount 1 ;
+        sh:message "componentCode must be non-empty text with at most one value."
+    ] ;
+    sh:property [
+        sh:path sc:componentName ;
+        sh:datatype xsd:string ;
+        sh:minLength 1 ;
+        sh:message "componentName must be non-empty text."
+    ] ;
+    sh:property [
+        sh:path sc:componentSuppliedBy ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:class sc:Supplier ;
+        sh:message "componentSuppliedBy must link to a Supplier resource or one of its subclasses."
+    ] .
+
+# Checks for Location and its subclasses.
+shape:LocationShape a sh:NodeShape ;
+    sh:targetClass sc:Location ;
+    sh:targetSubjectsOf sc:locationCode, sc:locationName, sc:operatedBy, sc:stocksProduct ;
+    sh:class sc:Location ;
+    sh:property [
+        sh:path sc:locationCode ;
+        sh:datatype xsd:string ;
+        sh:minLength 1 ;
+        sh:maxCount 1 ;
+        sh:message "locationCode must be non-empty text with at most one value."
+    ] ;
+    sh:property [
+        sh:path sc:locationName ;
+        sh:datatype xsd:string ;
+        sh:minLength 1 ;
+        sh:message "locationName must be non-empty text."
+    ] ;
+    sh:property [
+        sh:path sc:operatedBy ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:class sc:Organization ;
+        sh:message "operatedBy must link to a Organization resource or one of its subclasses."
+    ] ;
+    sh:property [
+        sh:path sc:stocksProduct ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:class sc:Product ;
+        sh:message "stocksProduct must link to a Product resource or one of its subclasses."
+    ] .
+ 
+# Workflow vocabulary additions to declare in SupplyChain.rdf:
+# ProductBatch and StockReceipt are classes.
+# batchProduct, receiptBatch, and receiptLocation are object properties.
+# producedAt and receivedAt are xsd:dateTime data properties.
+
+shape:NamedOrganizationShape a sh:NodeShape ;
+    sh:targetSubjectsOf sc:companyName ;
+    sh:property [
+        sh:path sc:organizationCode ;
+        sh:minCount 1 ;
+        sh:message "A named organization needs its registered organization code."
+    ] .
+
+shape:ProductionReadyProductShape a sh:NodeShape ;
+    sh:class sc:Product ;
+    sh:property [
+        sh:path sc:requiresComponent ;
+        sh:minCount 1 ;
+        sh:class sc:Component ;
+        sh:message "A product must have at least one registered component before production or stocking."
+    ] ;
+    sh:property [
+        sh:path [ sh:alternativePath (
+            sc:manufacturedBy [ sh:inversePath sc:manufacturesProduct ]
+        ) ] ;
+        sh:minCount 1 ;
+        sh:class sc:Manufacturer ;
+        sh:message "A product must have a recorded manufacturer before production or stocking."
+    ] .
+
+shape:ProductBatchShape a sh:NodeShape ;
+    sh:targetClass sc:ProductBatch ;
+    sh:targetSubjectsOf sc:batchProduct, sc:producedAt ;
+    sh:class sc:ProductBatch ;
+    sh:property [
+        sh:path sc:batchProduct ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:node shape:ProductionReadyProductShape ;
+        sh:message "A batch must reference exactly one production-ready product."
+    ] ;
+    sh:property [
+        sh:path sc:producedAt ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:dateTime ;
+        sh:pattern "(Z|[+-][0-9]{2}:[0-9]{2})$" ;
+        sh:message "Record exactly one production timestamp with a time zone."
+    ] .
+
+shape:StockReceiptShape a sh:NodeShape ;
+    sh:targetClass sc:StockReceipt ;
+    sh:targetSubjectsOf sc:receiptBatch, sc:receiptLocation, sc:receivedAt ;
+    sh:class sc:StockReceipt ;
+    sh:property [
+        sh:path sc:receiptBatch ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:node shape:ProductBatchShape ;
+        sh:message "A stock receipt must reference exactly one valid production batch."
+    ] ;
+    sh:property [
+        sh:path sc:receiptLocation ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class sc:Location ;
+        sh:message "A stock receipt must reference exactly one registered location."
+    ] ;
+    sh:property [
+        sh:path sc:receivedAt ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:dateTime ;
+        sh:pattern "(Z|[+-][0-9]{2}:[0-9]{2})$" ;
+        sh:message "Record exactly one receipt timestamp with a time zone."
+    ] ;
+    sh:property [
+        sh:path ( sc:receiptBatch sc:producedAt ) ;
+        sh:lessThanOrEquals sc:receivedAt ;
+        sh:message "A batch cannot be received before it was produced."
+    ] .
+
+shape:StockedLocationShape a sh:NodeShape ;
+    sh:targetSubjectsOf sc:stocksProduct ;
+    sh:sparql [
+        sh:message "Each stocked product must have a receipt for one of its batches at this location." ;
+        sh:select """
+            PREFIX sc: <http://example.com/supplychain#>
+            SELECT $this ?value WHERE {
+                $this sc:stocksProduct ?value .
+                FILTER NOT EXISTS {
+                    ?receipt a sc:StockReceipt ;
+                        sc:receiptLocation $this ;
+                        sc:receiptBatch/sc:batchProduct ?value .
+                }
+            }
+        """
+    ] .
+
+shape:OrganizationStockShape a sh:NodeShape ;
+    sh:targetSubjectsOf sc:stocksAtLocation ;
+    sh:sparql [
+        sh:message "Organization stock must be backed by a batch receipt at a location it operates." ;
+        sh:select """
+            PREFIX sc: <http://example.com/supplychain#>
+            SELECT $this ?value WHERE {
+                $this sc:stocksAtLocation ?value .
+                FILTER NOT EXISTS {
+                    $this sc:operatesLocation ?location .
+                    ?receipt a sc:StockReceipt ;
+                        sc:receiptLocation ?location ;
+                        sc:receiptBatch/sc:batchProduct ?value .
+                }
+            }
+        """
+    ] .
+

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:ex="http://example.com/university#"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="http://example.com/university#Bob">
+    <rdf:type rdf:resource="http://example.com/university#Student"/>
+    <ex:isEnrolledIn rdf:resource="http://example.com/university#AIT_626"/>
+    <ex:isEnrolledIn rdf:resource="http://example.com/university#CS_400"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.com/university#Alice">
+    <rdf:type rdf:resource="http://example.com/university#Student"/>
+    <ex:isEnrolledIn rdf:resource="http://example.com/university#CS_101"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.com/university#isEnrolledIn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.com/university#Dr_Johnson">
+    <rdf:type rdf:resource="http://example.com/university#Professor"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.com/university#AIT_626">
+    <rdf:type rdf:resource="http://example.com/university#Course"/>
+    <rdfs:label>NLP Theory and Practice</rdfs:label>
+    <ex:isTaughtBy rdf:resource="http://example.com/university#Dr_Liao"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.com/university#Dr_Smith">
+    <rdf:type rdf:resource="http://example.com/university#Professor"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.com/university#ECE_554">
+    <rdf:type rdf:resource="http://example.com/university#Course"/>
+    <rdfs:label>Machine Learning for Embedded Systems</rdfs:label>
+    <ex:isTaughtBy rdf:resource="http://example.com/university#Dr_Smith"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.com/university#Yashas">
+    <rdf:type rdf:resource="http://example.com/university#Student"/>
+    <ex:isEnrolledIn rdf:resource="http://example.com/university#AIT_626"/>
+    <ex:isEnrolledIn rdf:resource="http://example.com/university#ECE_554"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.com/university">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.com/university#hasProfessor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <owl:propertyChainAxiom rdf:nodeID="N3572da044a2b4ebd87e9bac393b0256d"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.com/university#CS_400">
+    <rdf:type rdf:resource="http://example.com/university#Course"/>
+    <rdfs:label>Advanced Algorithms</rdfs:label>
+    <ex:isTaughtBy rdf:resource="http://example.com/university#Dr_Liao"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N57693807d1b244b5884dadcf1eabdecc">
+    <rdf:first rdf:resource="http://example.com/university#isTaughtBy"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.com/university#Charlie">
+    <rdf:type rdf:resource="http://example.com/university#Student"/>
+    <ex:isEnrolledIn rdf:resource="http://example.com/university#ECE_554"/>
+    <ex:isEnrolledIn rdf:resource="http://example.com/university#CS_101"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3572da044a2b4ebd87e9bac393b0256d">
+    <rdf:first rdf:resource="http://example.com/university#isEnrolledIn"/>
+    <rdf:rest rdf:nodeID="N57693807d1b244b5884dadcf1eabdecc"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.com/university#Dr_Liao">
+    <rdf:type rdf:resource="http://example.com/university#Professor"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.com/university#isTaughtBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.com/university#CS_101">
+    <rdf:type rdf:resource="http://example.com/university#Course"/>
+    <rdfs:label>Introduction to Programming</rdfs:label>
+    <ex:isTaughtBy rdf:resource="http://example.com/university#Dr_Johnson"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.com/university#Professor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.com/university#Student">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.com/university#Course">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+</rdf:RDF>

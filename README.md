@@ -100,3 +100,17 @@ Valid Record: ECE554_Embedded_ML | Credits: 3
 ## License
 
 No license has been specified yet.
+---
+
+## Repository map (research archive)
+
+The course pipeline above (`main.py`, `extract.rq`, `rules.shacl`) is the original
+starting point. The rest of the ontology research lives under `research/`:
+
+| Folder | What it is |
+|---|---|
+| [`research/supply-chain-kg/`](research/supply-chain-kg/README.md) | Consolidated Supply-Chain Knowledge Graph research README (Dec 14 snapshot), the eight source files it documents, the Dec 10 progress report and screenshots S01–S60 |
+| `research/graphdb_run/` | Dec 14 GraphDB runs (with and without SHACL), results JSON/logs, and the v1.3 ontology, SHACL shapes, queries and runner |
+| `research/supplychain-owl-pipeline/` | Earlier OWL + SHACL pipeline package, including the original `graphdb_client.py` and `graphdb_update_test.py` |
+| `research/early-examples/` | Early OWL/RDF exercises (Genetics, Hospital, Person), the Protégé `.owx` supply-chain export and the data-generation notebook |
+| `courses-variants/` | Alternative versions of the course pipeline (CS prerequisite data, v2 runner, 3-credit filter, multi-hop query) |

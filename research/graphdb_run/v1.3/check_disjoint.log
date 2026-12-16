@@ -1,0 +1,9 @@
+﻿disjointness test: HTTP 500
+  REJECTED by OWL consistency check:
+    Consistency check cax_dw_1 failed:
+    http://example.com/supplychain/demo/frame http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://example.com/supplychain#Product
+    http://example.com/supplychain#Product http://www.w3.org/2002/07/owl#disjointWith http://example.com/supplychain#Component
+    http://example.com/supplychain/demo/frame http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://example.com/supplychain#Component
+frame typed Product after: False
+stocksAtLocation explicit 0 with inference 1
+dependsOnSupplier explicit 0 with inference 1

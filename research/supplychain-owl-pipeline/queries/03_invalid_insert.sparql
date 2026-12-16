@@ -1,0 +1,6 @@
+PREFIX sc: <http://example.com/supplychain#>
+PREFIX demo: <http://example.com/supplychain/demo/>
+INSERT DATA {
+  demo:uncoded a sc:Product ;
+    sc:productName "Uncoded Product" .
+}

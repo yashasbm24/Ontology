@@ -1,0 +1,136 @@
+
+### existing repos -> HTTP 200
+supplychain, supplychain-validation
+using: supplychain-kg
+
+### create repo -> HTTP 201
+
+### repo config as stored -> HTTP 200
+{"id":"supplychain-kg","title":"SupplyChain KG (OWL2-RL + SHACL)","type":"graphdb","sesameType":"graphdb:SailRepository","location":"","params":{"queryTimeout":{"name":"queryTimeout","label":"Query timeout (seconds)","value":"0"},"cacheSelectNodes":{"name":"cacheSelectNodes","label":"Cache select nodes","value":"true"},"rdfsSubClassReasoning":{"name":"rdfsSubClassReasoning","label":"RDFS subClass reasoning","value":"true"},"validationEnabled":{"name":"validationEnabled","label":"Enable the SHACL validation","value":"true"},"ftsStringLiteralsIndex":{"name":"ftsStringLiteralsIndex","label":"FTS index for xsd:string literals","value":"default"},"shapesGraph":{"name":"shapesGraph","label":"Named graphs for SHACL shapes","value":"http://rdf4j.org/schema/rdf4j#SHACLShapeGraph"},"parallelValidation":{"name":"parallelValidation","label":"Run parallel validation","value":"true"},"checkForInconsistencies":{"name":"checkForInconsistencies","label":"Enable consistency checks","value":"true"},"performanceLogging":{"name":"performanceLogging","label":"Log the execution time per shape","value":"false"},"storageEncryption":{"name":"storageEncryption","label":"Encrypt storage","value":"false"},"disableSameAs":{"name":"disableSameAs","label":"Disable owl:sameAs","value":"true"},"ftsIrisIndex":{"name":"ftsIrisIndex","label":"FTS index for full-text indexing of IRIs","value":"none"},"entityIndexSize":{"name":"entityIndexSize","label":"Entity index size","value":"10000000"},"dashDataShapes":{"nam
+
+### 3a load SupplyChain.owl -> HTTP 204
+size: 114
+
+### 3b load SHACL shapes (before data) -> HTTP 204
+size: 114
+
+### 3c load supplychain_data.ttl (validated) -> HTTP 204
+size: 139
+
+### 4 query 01_read_products -> HTTP 200
+rows: [{'product': 'http://example.com/supplychain/demo/bicycle', 'code': 'BIKE-001', 'name': 'Bicycle'}, {'product': 'http://example.com/supplychain/demo/helmet', 'code': 'HELMET-001', 'name': 'Helmet'}]
+count: 2
+
+### 4 query 05_multihop -> HTTP 200
+rows: [{'factory': 'http://example.com/supplychain/demo/factory', 'warehouse': 'http://example.com/supplychain/demo/warehouse', 'product': 'http://example.com/supplychain/demo/bicycle', 'component': 'http://example.com/supplychain/demo/frame'}]
+count: 1
+
+### 4 query 06_property_path -> HTTP 200
+rows: [{'factory': 'http://example.com/supplychain/demo/factory', 'component': 'http://example.com/supplychain/demo/frame'}]
+count: 1
+
+### 4 query 07_variable_multihop -> HTTP 200
+rows: [{'component': 'http://example.com/supplychain/demo/frame'}]
+count: 1
+
+### 4 inference dependsOnSupplier -> HTTP 200
+rows: []
+count: 0
+
+### 4 inference stocksAtLocation -> HTTP 200
+rows: [{'o': 'http://example.com/supplychain/demo/factory', 'p': 'http://example.com/supplychain/demo/bicycle'}]
+count: 1
+
+### 4 inference manufacturesProduct -> HTTP 200
+rows: [{'m': 'http://example.com/supplychain/demo/factory', 'p': 'http://example.com/supplychain/demo/bicycle'}]
+count: 1
+
+### 4 inference types of demo:factory -> HTTP 200
+rows: [{'t': 'http://www.w3.org/2002/07/owl#Thing'}, {'t': 'http://example.com/supplychain#Organization'}, {'t': 'http://example.com/supplychain#Manufacturer'}]
+count: 3
+
+### 6 update 03_invalid_insert -> HTTP 500
+_:1803dc52a2fce1da472d9bc518e5ded3f4380 <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:1803dc52a2fce1da472d9bc518e5ded3f4380 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> .
+_:1803dc52a2fce1da472d9bc518e5ded3f4380 <http://rdf4j.org/schema/rdf4j#truncated> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:1803dc52a2fce1da472d9bc518e5ded3f4380 <http://www.w3.org/ns/shacl#result> _:2803dc52a2fce1da472d9bc518e5ded3f43801 .
+_:2803dc52a2fce1da472d9bc518e5ded3f43801 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:2803dc52a2fce1da472d9bc518e5ded3f43801 <http://www.w3.org/ns/shacl#focusNode> <http://example.com/supplychain/demo/uncoded> .
+_:2803dc52a2fce1da472d9bc518e5ded3f43801 <http://rdf4j.org/shacl-extensions#shapesGraph> <http://rdf4j.org/schema/rdf4j#SHACLShapeGraph> .
+_:2803dc52a2fce1da472d9bc518e5ded3f43801 <http://www.w3.org/ns/shacl#resultPath> <http://example.com/supplychain#productCode> .
+_:2803dc52a2fce1da472d9bc518e5ded3f43801 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:2803dc52a2fce1da472d9bc518e5ded3f43801 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:2803dc52a2fce1da472d9bc518e5ded3f43801 <http://www.w3.org/ns/shacl#resultMessage> "Each product needs exactly one non-blank productCode." .
+_:642a9d61-844f-4e
+subject_exists: False
+size_before: 139
+size_after: 139
+
+### 6 update 04_duplicate_code -> HTTP 500
+_:4803dc52a2fce1da472d9bc518e5ded3f4380123 <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:4803dc52a2fce1da472d9bc518e5ded3f4380123 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> .
+_:4803dc52a2fce1da472d9bc518e5ded3f4380123 <http://rdf4j.org/schema/rdf4j#truncated> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:4803dc52a2fce1da472d9bc518e5ded3f4380123 <http://www.w3.org/ns/shacl#result> _:5803dc52a2fce1da472d9bc518e5ded3f43801234 .
+_:5803dc52a2fce1da472d9bc518e5ded3f43801234 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:5803dc52a2fce1da472d9bc518e5ded3f43801234 <http://www.w3.org/ns/shacl#focusNode> <http://example.com/supplychain/demo/helmet> .
+_:5803dc52a2fce1da472d9bc518e5ded3f43801234 <http://rdf4j.org/shacl-extensions#shapesGraph> <http://rdf4j.org/schema/rdf4j#SHACLShapeGraph> .
+_:5803dc52a2fce1da472d9bc518e5ded3f43801234 <http://www.w3.org/ns/shacl#value> "HELMET-001" .
+_:5803dc52a2fce1da472d9bc518e5ded3f43801234 <http://www.w3.org/ns/shacl#sourceConstraint> _:d6274af6-c729-447a-9c6c-139b1540e59c-17 .
+_:5803dc52a2fce1da472d9bc518e5ded3f43801234 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#SPARQLConstraintComponent> .
+_:5803dc52a2fce1da472d9bc518e5ded3f43801234 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:5803dc52a2fce1da472d9bc518e5ded
+subject_exists: False
+size_before: 139
+size_after: 139
+
+### 6 update 02_valid_insert -> HTTP 204
+subject_exists: True
+size_before: 139
+size_after: 142
+
+### 6 update 08_insert_cycle -> HTTP 500
+_:3903dc52a2fce1da472d9bc518e5ded3f438012 <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:3903dc52a2fce1da472d9bc518e5ded3f438012 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> .
+_:3903dc52a2fce1da472d9bc518e5ded3f438012 <http://rdf4j.org/schema/rdf4j#truncated> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:3903dc52a2fce1da472d9bc518e5ded3f438012 <http://www.w3.org/ns/shacl#result> _:4903dc52a2fce1da472d9bc518e5ded3f4380123 .
+_:4903dc52a2fce1da472d9bc518e5ded3f4380123 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:4903dc52a2fce1da472d9bc518e5ded3f4380123 <http://www.w3.org/ns/shacl#focusNode> <http://example.com/supplychain/demo/frame> .
+_:4903dc52a2fce1da472d9bc518e5ded3f4380123 <http://rdf4j.org/shacl-extensions#shapesGraph> <http://rdf4j.org/schema/rdf4j#SHACLShapeGraph> .
+_:4903dc52a2fce1da472d9bc518e5ded3f4380123 <http://www.w3.org/ns/shacl#resultPath> <http://example.com/supplychain#productCode> .
+_:4903dc52a2fce1da472d9bc518e5ded3f4380123 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:4903dc52a2fce1da472d9bc518e5ded3f4380123 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:4903dc52a2fce1da472d9bc518e5ded3f4380123 <http://www.w3.org/ns/shacl#resultMessage> "Each product needs exactly one non-blank productCode.
+subject_exists: False
+size_before: 142
+size_after: 142
+
+### 6 load supplychain_cycle_only.shacl -> HTTP 204
+size: 142
+
+### 6 retry 08_insert_cycle (after cycle shape) -> HTTP 500
+_:8903dc52a2fce1da472d9bc518e5ded3f43801234567 <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:8903dc52a2fce1da472d9bc518e5ded3f43801234567 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> .
+_:8903dc52a2fce1da472d9bc518e5ded3f43801234567 <http://rdf4j.org/schema/rdf4j#truncated> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:8903dc52a2fce1da472d9bc518e5ded3f43801234567 <http://www.w3.org/ns/shacl#result> _:9903dc52a2fce1da472d9bc518e5ded3f438012345678 .
+_:9903dc52a2fce1da472d9bc518e5ded3f438012345678 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:9903dc52a2fce1da472d9bc518e5ded3f438012345678 <http://www.w3.org/ns/shacl#focusNode> <http://example.com/supplychain/demo/frame> .
+_:9903dc52a2fce1da472d9bc518e5ded3f438012345678 <http://rdf4j.org/shacl-extensions#shapesGraph> <http://rdf4j.org/schema/rdf4j#SHACLShapeGraph> .
+_:9903dc52a2fce1da472d9bc518e5ded3f438012345678 <http://www.w3.org/ns/shacl#resultPath> <http://example.com/supplychain#productCode> .
+_:9903dc52a2fce1da472d9bc518e5ded3f438012345678 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:9903dc52a2fce1da472d9bc518e5ded3f438012345678 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:9903dc52a2fce1da472d9bc518e5ded3f438012345678 <http://www.w3.org/ns/shacl#resultMes
+subject_exists: False
+
+### 6 new cycle wheel<->spoke (after cycle shape) -> HTTP 500
+_:5013dc52a2fce1da472d9bc518e5ded3f43801234 <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:5013dc52a2fce1da472d9bc518e5ded3f43801234 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> .
+_:5013dc52a2fce1da472d9bc518e5ded3f43801234 <http://rdf4j.org/schema/rdf4j#truncated> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:5013dc52a2fce1da472d9bc518e5ded3f43801234 <http://www.w3.org/ns/shacl#result> _:6013dc52a2fce1da472d9bc518e5ded3f438012345 .
+_:6013dc52a2fce1da472d9bc518e5ded3f438012345 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationResult> .
+_:6013dc52a2fce1da472d9bc518e5ded3f438012345 <http://www.w3.org/ns/shacl#focusNode> <http://example.com/supplychain/demo/spoke> .
+_:6013dc52a2fce1da472d9bc518e5ded3f438012345 <http://rdf4j.org/shacl-extensions#shapesGraph> <http://rdf4j.org/schema/rdf4j#SHACLShapeGraph> .
+_:6013dc52a2fce1da472d9bc518e5ded3f438012345 <http://www.w3.org/ns/shacl#resultPath> <http://example.com/supplychain#productCode> .
+_:6013dc52a2fce1da472d9bc518e5ded3f438012345 <http://www.w3.org/ns/shacl#sourceConstraintComponent> <http://www.w3.org/ns/shacl#MinCountConstraintComponent> .
+_:6013dc52a2fce1da472d9bc518e5ded3f438012345 <http://www.w3.org/ns/shacl#resultSeverity> <http://www.w3.org/ns/shacl#Violation> .
+_:6013dc52a2fce1da472d9bc518e5ded3f438012345 <http://www.w3.org/ns/shacl#resultMessage> "Each product needs exactly on
+subject_exists: False

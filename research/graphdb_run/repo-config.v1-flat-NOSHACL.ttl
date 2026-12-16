@@ -1,0 +1,36 @@
+﻿# GraphDB 11.x repository config for supplychain-kg (prepared, not yet applied)
+@prefix config: <tag:rdf4j.org,2023:config/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<#supplychain-kg> a config:Repository ;
+    config:rep.id "supplychain-kg" ;
+    rdfs:label "SupplyChain KG (OWL2-RL + SHACL)" ;
+    config:rep.impl [
+        config:rep.type "graphdb:SailRepository" ;
+        config:sail.impl [
+            config:sail.type "graphdb:Sail" ;
+            <http://www.ontotext.com/config/graphdb#ruleset> "owl2-rl-optimized" ;
+            <http://www.ontotext.com/config/graphdb#isShacl> "true" ;
+            <http://www.ontotext.com/config/graphdb#check-for-inconsistencies> "true" ;
+            <http://www.ontotext.com/config/graphdb#disable-sameAs> "true" ;
+            <http://www.ontotext.com/config/graphdb#base-URL> "http://example.com/supplychain#" ;
+            <http://www.ontotext.com/config/graphdb#enable-context-index> "true" ;
+            <http://www.ontotext.com/config/graphdb#enable-literal-index> "true" ;
+            <http://www.ontotext.com/config/graphdb#enablePredicateList> "true" ;
+            <http://www.ontotext.com/config/graphdb#in-memory-literal-properties> "true" ;
+            <http://www.ontotext.com/config/graphdb#repository-type> "file-repository" ;
+            <http://www.ontotext.com/config/graphdb#storage-folder> "storage" ;
+            <http://www.ontotext.com/config/graphdb#query-timeout> "0" ;
+            <http://www.ontotext.com/config/graphdb#throw-QueryEvaluationException-on-timeout> "false" ;
+            <http://www.ontotext.com/config/graphdb#read-only> "false" ;
+            <http://rdf4j.org/config/sail/shacl#shaclEnabled> "true" ;
+            <http://rdf4j.org/config/sail/shacl#validationEnabled> "true" ;
+            <http://rdf4j.org/config/sail/shacl#eclipseRdf4jShaclExtensions> "true" ;
+            <http://rdf4j.org/config/sail/shacl#dashDataShapes> "true" ;
+            <http://rdf4j.org/config/sail/shacl#parallelValidation> "true" ;
+            <http://rdf4j.org/config/sail/shacl#cacheSelectNodes> "true" ;
+            <http://rdf4j.org/config/sail/shacl#logValidationViolations> "true" ;
+            <http://rdf4j.org/config/sail/shacl#performanceLogging> "false"
+        ]
+    ] .
+

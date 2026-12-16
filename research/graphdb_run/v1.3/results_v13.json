@@ -1,0 +1,133 @@
+{
+  "repo": "supplychain-kg",
+  "steps": [
+    {
+      "load": "ontology",
+      "http": 204,
+      "size": 144
+    },
+    {
+      "load": "shapes",
+      "http": 204,
+      "size": 144
+    },
+    {
+      "load": "data",
+      "http": 204,
+      "size": 175
+    }
+  ],
+  "create": {
+    "http": 201,
+    "isShacl": "true"
+  },
+  "reads": {
+    "01_read_products": [
+      {
+        "product": "http://example.com/supplychain/demo/bicycle",
+        "code": "BIKE-001",
+        "name": "Bicycle"
+      },
+      {
+        "product": "http://example.com/supplychain/demo/helmet",
+        "code": "HELMET-001",
+        "name": "Helmet"
+      }
+    ],
+    "05_multihop": [
+      {
+        "factory": "http://example.com/supplychain/demo/factory",
+        "warehouse": "http://example.com/supplychain/demo/warehouse",
+        "product": "http://example.com/supplychain/demo/bicycle",
+        "component": "http://example.com/supplychain/demo/frame"
+      }
+    ],
+    "06_property_path": [
+      {
+        "factory": "http://example.com/supplychain/demo/factory",
+        "component": "http://example.com/supplychain/demo/frame"
+      }
+    ],
+    "07_variable_multihop": [
+      {
+        "component": "http://example.com/supplychain/demo/frame"
+      }
+    ],
+    "10_depends_on_supplier": [
+      {
+        "product": "http://example.com/supplychain/demo/bicycle",
+        "supplier": "http://example.com/supplychain/demo/steelCo"
+      }
+    ],
+    "11_stocks_at_location": [
+      {
+        "org": "http://example.com/supplychain/demo/factory",
+        "product": "http://example.com/supplychain/demo/bicycle"
+      }
+    ],
+    "12_subcomponents": [
+      {
+        "component": "http://example.com/supplychain/demo/frame"
+      },
+      {
+        "component": "http://example.com/supplychain/demo/metalTube"
+      }
+    ]
+  },
+  "updates": [
+    {
+      "test": "03_invalid_insert",
+      "http": 500,
+      "accepted": false,
+      "kind": "shacl",
+      "messages": [
+        "Each product needs exactly one non-blank productCode."
+      ],
+      "present_after": false,
+      "verdict": "PASS"
+    },
+    {
+      "test": "04_duplicate_code",
+      "http": 500,
+      "accepted": false,
+      "kind": "shacl",
+      "messages": [
+        "Two different product resources cannot share the same productCode."
+      ],
+      "present_after": false,
+      "verdict": "PASS"
+    },
+    {
+      "test": "02_valid_insert",
+      "http": 204,
+      "accepted": true,
+      "kind": null,
+      "messages": [],
+      "present_after": true,
+      "verdict": "PASS"
+    },
+    {
+      "test": "08_insert_cycle",
+      "http": 500,
+      "accepted": false,
+      "kind": "shacl",
+      "messages": [
+        "Each product needs exactly one non-blank productCode."
+      ],
+      "present_after": false,
+      "verdict": "PASS"
+    },
+    {
+      "test": "09_insert_cycle_v13",
+      "http": 500,
+      "accepted": false,
+      "kind": "shacl",
+      "messages": [
+        "Circular component dependency detected."
+      ],
+      "present_after": false,
+      "verdict": "PASS"
+    }
+  ],
+  "final_size": 178
+}

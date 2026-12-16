@@ -1,0 +1,45 @@
+# SupplyChain sample data v1.3: supplier + sub-component added; stated stocksAtLocation removed (now inferred).
+@prefix demo: <http://example.com/supplychain/demo/> .
+@prefix sc: <http://example.com/supplychain#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+demo:helmet a sc:Product ;
+    sc:productCode "HELMET-001" ;
+    sc:productName "Helmet" .
+
+demo:receipt a sc:StockReceipt ;
+    sc:receiptBatch demo:batch ;
+    sc:receiptLocation demo:warehouse ;
+    sc:receivedAt "2026-11-16T11:00:00+00:00"^^xsd:dateTime .
+
+demo:batch a sc:ProductBatch ;
+    sc:batchProduct demo:bicycle ;
+    sc:producedAt "2026-11-16T09:00:00+00:00"^^xsd:dateTime .
+
+demo:factory a sc:Manufacturer ;
+    sc:companyName "Demo Factory" ;
+    sc:operatesLocation demo:warehouse ;
+    sc:organizationCode "ORG-001" .
+
+demo:frame a sc:Component ;
+    sc:componentName "Frame" ;
+    sc:componentSuppliedBy demo:steelCo ;
+    sc:hasSubComponent demo:metalTube .
+
+demo:metalTube a sc:Component ;
+    sc:componentName "Metal Tube" .
+
+demo:steelCo a sc:Supplier ;
+    sc:companyName "Steel Co" ;
+    sc:organizationCode "ORG-002" .
+
+demo:warehouse a sc:Warehouse ;
+    sc:locationName "Demo Warehouse" ;
+    sc:stocksProduct demo:bicycle .
+
+demo:bicycle a sc:Product ;
+    sc:manufacturedBy demo:factory ;
+    sc:productCode "BIKE-001" ;
+    sc:productName "Bicycle" ;
+    sc:requiresComponent demo:frame .
+

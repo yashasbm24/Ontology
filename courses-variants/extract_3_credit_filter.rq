@@ -1,0 +1,16 @@
+PREFIX ex: <http://example.com/edu#>
+
+# UPDATED: We kept the original ?courseName and ?credits logic,
+# but added a new task: filtering for courses that have 3 credits and ordering them.
+
+SELECT ?courseName ?credits
+WHERE {
+    ?course a ex:Course .
+    ?course ex:credits ?credits .
+    
+    # NEW TASK: Filter only courses with exactly 3 credits
+    FILTER(?credits = 3)
+    
+    BIND(REPLACE(STR(?course), "^.*#", "") AS ?courseName)
+}
+ORDER BY ?courseName

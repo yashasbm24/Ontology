@@ -1,0 +1,362 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/yasha/ontologies/2026/10/untitled-ontology-14/"
+     xml:base="http://www.semanticweb.org/yasha/ontologies/2026/10/untitled-ontology-14/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="http://example.com/supplychain"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://example.com/supplychain#componentSuppliedBy -->
+
+    <owl:ObjectProperty rdf:about="http://example.com/supplychain#componentSuppliedBy">
+        <owl:inverseOf rdf:resource="http://example.com/supplychain#suppliesComponent"/>
+        <rdfs:domain rdf:resource="http://example.com/supplychain#Component"/>
+        <rdfs:range rdf:resource="http://example.com/supplychain#Supplier"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.com/supplychain#dependsOnSupplier -->
+
+    <owl:ObjectProperty rdf:about="http://example.com/supplychain#dependsOnSupplier">
+        <rdfs:domain rdf:resource="http://example.com/supplychain#Product"/>
+        <rdfs:range rdf:resource="http://example.com/supplychain#Supplier"/>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://example.com/supplychain#requiresComponent"/>
+            <rdf:Description rdf:about="http://example.com/supplychain#componentSuppliedBy"/>
+        </owl:propertyChainAxiom>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.com/supplychain#downstreamOf -->
+
+    <owl:ObjectProperty rdf:about="http://example.com/supplychain#downstreamOf">
+        <owl:inverseOf rdf:resource="http://example.com/supplychain#upstreamOf"/>
+        <rdfs:domain rdf:resource="http://example.com/supplychain#Organization"/>
+        <rdfs:range rdf:resource="http://example.com/supplychain#Organization"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.com/supplychain#manufacturedBy -->
+
+    <owl:ObjectProperty rdf:about="http://example.com/supplychain#manufacturedBy">
+        <owl:inverseOf rdf:resource="http://example.com/supplychain#manufacturesProduct"/>
+        <rdfs:domain rdf:resource="http://example.com/supplychain#Product"/>
+        <rdfs:range rdf:resource="http://example.com/supplychain#Manufacturer"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.com/supplychain#manufacturesProduct -->
+
+    <owl:ObjectProperty rdf:about="http://example.com/supplychain#manufacturesProduct">
+        <rdfs:domain rdf:resource="http://example.com/supplychain#Manufacturer"/>
+        <rdfs:range rdf:resource="http://example.com/supplychain#Product"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.com/supplychain#operatedBy -->
+
+    <owl:ObjectProperty rdf:about="http://example.com/supplychain#operatedBy">
+        <owl:inverseOf rdf:resource="http://example.com/supplychain#operatesLocation"/>
+        <rdfs:domain rdf:resource="http://example.com/supplychain#Location"/>
+        <rdfs:range rdf:resource="http://example.com/supplychain#Organization"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.com/supplychain#operatesLocation -->
+
+    <owl:ObjectProperty rdf:about="http://example.com/supplychain#operatesLocation">
+        <rdfs:domain rdf:resource="http://example.com/supplychain#Organization"/>
+        <rdfs:range rdf:resource="http://example.com/supplychain#Location"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.com/supplychain#requiresComponent -->
+
+    <owl:ObjectProperty rdf:about="http://example.com/supplychain#requiresComponent">
+        <rdfs:domain rdf:resource="http://example.com/supplychain#Product"/>
+        <rdfs:range rdf:resource="http://example.com/supplychain#Component"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.com/supplychain#sellsProduct -->
+
+    <owl:ObjectProperty rdf:about="http://example.com/supplychain#sellsProduct">
+        <rdfs:domain rdf:resource="http://example.com/supplychain#Organization"/>
+        <rdfs:range rdf:resource="http://example.com/supplychain#Product"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.com/supplychain#stocksAtLocation -->
+
+    <owl:ObjectProperty rdf:about="http://example.com/supplychain#stocksAtLocation">
+        <rdfs:domain rdf:resource="http://example.com/supplychain#Organization"/>
+        <rdfs:range rdf:resource="http://example.com/supplychain#Product"/>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://example.com/supplychain#operatesLocation"/>
+            <rdf:Description rdf:about="http://example.com/supplychain#stocksProduct"/>
+        </owl:propertyChainAxiom>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.com/supplychain#stocksProduct -->
+
+    <owl:ObjectProperty rdf:about="http://example.com/supplychain#stocksProduct">
+        <rdfs:domain rdf:resource="http://example.com/supplychain#Location"/>
+        <rdfs:range rdf:resource="http://example.com/supplychain#Product"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.com/supplychain#suppliedBy -->
+
+    <owl:ObjectProperty rdf:about="http://example.com/supplychain#suppliedBy">
+        <owl:inverseOf rdf:resource="http://example.com/supplychain#suppliesTo"/>
+        <rdfs:domain rdf:resource="http://example.com/supplychain#Organization"/>
+        <rdfs:range rdf:resource="http://example.com/supplychain#Organization"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.com/supplychain#suppliesComponent -->
+
+    <owl:ObjectProperty rdf:about="http://example.com/supplychain#suppliesComponent">
+        <rdfs:domain rdf:resource="http://example.com/supplychain#Supplier"/>
+        <rdfs:range rdf:resource="http://example.com/supplychain#Component"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.com/supplychain#suppliesTo -->
+
+    <owl:ObjectProperty rdf:about="http://example.com/supplychain#suppliesTo">
+        <rdfs:subPropertyOf rdf:resource="http://example.com/supplychain#upstreamOf"/>
+        <rdfs:domain rdf:resource="http://example.com/supplychain#Organization"/>
+        <rdfs:range rdf:resource="http://example.com/supplychain#Organization"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.com/supplychain#upstreamOf -->
+
+    <owl:ObjectProperty rdf:about="http://example.com/supplychain#upstreamOf">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+        <rdfs:domain rdf:resource="http://example.com/supplychain#Organization"/>
+        <rdfs:range rdf:resource="http://example.com/supplychain#Organization"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://example.com/supplychain#companyName -->
+
+    <owl:DatatypeProperty rdf:about="http://example.com/supplychain#companyName">
+        <rdfs:domain rdf:resource="http://example.com/supplychain#Organization"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.com/supplychain#componentCode -->
+
+    <owl:DatatypeProperty rdf:about="http://example.com/supplychain#componentCode">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://example.com/supplychain#Component"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.com/supplychain#componentName -->
+
+    <owl:DatatypeProperty rdf:about="http://example.com/supplychain#componentName">
+        <rdfs:domain rdf:resource="http://example.com/supplychain#Component"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.com/supplychain#locationCode -->
+
+    <owl:DatatypeProperty rdf:about="http://example.com/supplychain#locationCode">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://example.com/supplychain#Location"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.com/supplychain#locationName -->
+
+    <owl:DatatypeProperty rdf:about="http://example.com/supplychain#locationName">
+        <rdfs:domain rdf:resource="http://example.com/supplychain#Location"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.com/supplychain#organizationCode -->
+
+    <owl:DatatypeProperty rdf:about="http://example.com/supplychain#organizationCode">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://example.com/supplychain#Organization"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.com/supplychain#productCode -->
+
+    <owl:DatatypeProperty rdf:about="http://example.com/supplychain#productCode">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://example.com/supplychain#Product"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.com/supplychain#productName -->
+
+    <owl:DatatypeProperty rdf:about="http://example.com/supplychain#productName">
+        <rdfs:domain rdf:resource="http://example.com/supplychain#Product"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://example.com/supplychain#Component -->
+
+    <owl:Class rdf:about="http://example.com/supplychain#Component">
+        <owl:disjointWith rdf:resource="http://example.com/supplychain#Location"/>
+        <owl:disjointWith rdf:resource="http://example.com/supplychain#Organization"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.com/supplychain#Distributor -->
+
+    <owl:Class rdf:about="http://example.com/supplychain#Distributor">
+        <rdfs:subClassOf rdf:resource="http://example.com/supplychain#Organization"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.com/supplychain#Location -->
+
+    <owl:Class rdf:about="http://example.com/supplychain#Location">
+        <owl:disjointWith rdf:resource="http://example.com/supplychain#Organization"/>
+        <owl:disjointWith rdf:resource="http://example.com/supplychain#Product"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.com/supplychain#Manufacturer -->
+
+    <owl:Class rdf:about="http://example.com/supplychain#Manufacturer">
+        <rdfs:subClassOf rdf:resource="http://example.com/supplychain#Organization"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.com/supplychain#Organization -->
+
+    <owl:Class rdf:about="http://example.com/supplychain#Organization">
+        <owl:disjointWith rdf:resource="http://example.com/supplychain#Product"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.com/supplychain#Product -->
+
+    <owl:Class rdf:about="http://example.com/supplychain#Product"/>
+    
+
+
+    <!-- http://example.com/supplychain#Retailer -->
+
+    <owl:Class rdf:about="http://example.com/supplychain#Retailer">
+        <rdfs:subClassOf rdf:resource="http://example.com/supplychain#Organization"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.com/supplychain#Store -->
+
+    <owl:Class rdf:about="http://example.com/supplychain#Store">
+        <rdfs:subClassOf rdf:resource="http://example.com/supplychain#Location"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.com/supplychain#Supplier -->
+
+    <owl:Class rdf:about="http://example.com/supplychain#Supplier">
+        <rdfs:subClassOf rdf:resource="http://example.com/supplychain#Organization"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.com/supplychain#Warehouse -->
+
+    <owl:Class rdf:about="http://example.com/supplychain#Warehouse">
+        <rdfs:subClassOf rdf:resource="http://example.com/supplychain#Location"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.com/supplychain#Wholesaler -->
+
+    <owl:Class rdf:about="http://example.com/supplychain#Wholesaler">
+        <rdfs:subClassOf rdf:resource="http://example.com/supplychain#Organization"/>
+    </owl:Class>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+
